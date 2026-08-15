@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import styles from "./App.module.css";
 
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
@@ -22,6 +23,9 @@ export default function App() {
     setLoading(true);
     try {
       const data = await fetchMovies(query);
+      if (data.length === 0) {
+        toast.error("No movies found for your request.");
+      }
       setMovies(data);
     } catch {
       setError(true);
